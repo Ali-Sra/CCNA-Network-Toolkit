@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Ping Tool</h1>
+<p class="subtitle">Check if a host is reachable.</p>
+
+<form method="POST" class="tool-form">
+    <input type="text" name="host" placeholder="192.168.1.1 or google.com" required>
+    <button type="submit">Ping</button>
+</form>
+
+{% if result %}
+<div class="result-card">
+    <h2>Ping Result</h2>
+    <p><strong>Host:</strong> {{ result.host }}</p>
+    <p><strong>Status:</strong> <span class="badge">{{ result.status }}</span></p>
+    <pre>{{ result.output }}</pre>
+</div>
+{% endif %}
+{% endblock %}

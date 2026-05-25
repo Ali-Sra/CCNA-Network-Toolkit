@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>CCNA Network Toolkit</h1>
+<p class="subtitle">Python tools for networking, troubleshooting and CCNA practice.</p>
+
+<div class="cards">
+    <div class="card">
+        <h3>Subnetting</h3>
+        <p>Calculate network address, broadcast address, subnet mask and usable host range.</p>
+    </div>
+
+    <div class="card">
+        <h3>Ping Check</h3>
+        <p>Test if a device is reachable from your machine.</p>
+    </div>
+
+    <div class="card">
+        <h3>Port Scanner</h3>
+        <p>Check common TCP ports like SSH, DNS, HTTP, HTTPS, SMB and RDP.</p>
+    </div>
+</div>
+
+<h2>Lab Device Inventory</h2>
+
+<table>
+    <tr>
+        <th>Name</th>
+        <th>Type</th>
+        <th>IP Address</th>
+        <th>Role</th>
+        <th>Location</th>
+    </tr>
+
+    {% for device in devices %}
+    <tr>
+        <td>{{ device.name }}</td>
+        <td>{{ device.type }}</td>
+        <td>{{ device.ip }}</td>
+        <td>{{ device.role }}</td>
+        <td>{{ device.location }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>IPv4 Subnet Calculator</h1>
+<p class="subtitle">Enter an IP address with CIDR notation.</p>
+
+<form method="POST" class="tool-form">
+    <input type="text" name="cidr" placeholder="192.168.1.10/24" required>
+    <button type="submit">Calculate</button>
+</form>
+
+{% if error %}
+<div class="error">{{ error }}</div>
+{% endif %}
+
+{% if result %}
+<div class="result-card">
+    <h2>Result</h2>
+
+    <table>
+        <tr><th>Input</th><td>{{ result.input }}</td></tr>
+        <tr><th>IP Address</th><td>{{ result.ip_address }}</td></tr>
+        <tr><th>Network Address</th><td>{{ result.network_address }}</td></tr>
+        <tr><th>Broadcast Address</th><td>{{ result.broadcast_address }}</td></tr>
+        <tr><th>Subnet Mask</th><td>{{ result.subnet_mask }}</td></tr>
+        <tr><th>Wildcard Mask</th><td>{{ result.wildcard_mask }}</td></tr>
+        <tr><th>CIDR</th><td>{{ result.cidr }}</td></tr>
+        <tr><th>Total Addresses</th><td>{{ result.total_addresses }}</td></tr>
+        <tr><th>Usable Hosts</th><td>{{ result.usable_hosts }}</td></tr>
+        <tr><th>First Host</th><td>{{ result.first_host }}</td></tr>
+        <tr><th>Last Host</th><td>{{ result.last_host }}</td></tr>
+        <tr><th>Private IP</th><td>{{ result.is_private }}</td></tr>
+    </table>
+</div>
+{% endif %}
+{% endblock %}
